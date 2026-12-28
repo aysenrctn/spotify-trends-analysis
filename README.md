@@ -26,8 +26,8 @@ It provides data cleaning, exploratory data analysis (EDA), and visualizations o
 ## How to Run
 1. Clone the repository:
    ```bash
-   git clone https://github.com/aysenrctn/spotify-trend-analysis.git
-   cd spotify-trend-analysis
+   git clone https://github.com/aysenrctn/spotify-trends-analysis.git
+   cd spotify-trends-analysis
    ```
 
 2. Install dependencies:
