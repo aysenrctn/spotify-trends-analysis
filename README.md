@@ -19,21 +19,32 @@ It provides data cleaning, exploratory data analysis (EDA), and visualizations o
 - **Python 3**
 - **Pandas** (data processing)
 - **Matplotlib / Seaborn** (visualization)
-- **Jupyter Notebook** (analysis)
+- **scikit-learn** (normalization)
 
 
 
 ## How to Run
 1. Clone the repository:
    ```bash
-   git clone https://github.com/aysenrctn/spotify-trends-analysis.git
+   git clone https://github.com/aysenrctn/spotify-trend-analysis.git
+   cd spotify-trend-analysis
+   ```
 
 2. Install dependencies:
-   pip install pandas matplotlib seaborn
+   ```bash
+   pip install pandas numpy scikit-learn matplotlib seaborn
+   ```
+
+3. Run the analysis and show the charts:
+   ```bash
+   python visualization.py
+   ```
 
 
-3. Open the notebook:
-  jupyter notebook spotify_analysis.ipynb
+## Popularity Metrics
+- **Custom Popularity Score (0-100):** total and daily streams are min-max normalized, then combined with weights of 2/3 and 1/3.
+- **Popularity Efficiency:** popularity score divided by total streams. It highlights songs with high daily streams relative to their total.
+- **Artist popularity:** the average score of the artist's songs in the dataset, so artists with a single hit can rank high.
 
 
 ## Example Visualization

@@ -8,11 +8,12 @@ print(df.head(10))
 print("\nThe number of missing values:")
 print(df.isnull().sum())
 
-# Remove commas in 'Daily', convert errors to NaN, fill NaN with 0, and convert to int
-df['Daily'] = pd.to_numeric(df['Daily'].str.replace(",", ""), errors='coerce').fillna(0).astype(int)
+# Remove commas in 'Daily', convert errors to NaN, fill NaN with 0, and convert to int64
+# (int64 is needed: the most streamed songs exceed the 32-bit limit of about 2.1 billion)
+df['Daily'] = pd.to_numeric(df['Daily'].str.replace(",", ""), errors='coerce').fillna(0).astype('int64')
 
 # Do the same for 'Streams'
-df['Streams'] = pd.to_numeric(df['Streams'].str.replace(",", ""), errors='coerce').fillna(0).astype(int)
+df['Streams'] = pd.to_numeric(df['Streams'].str.replace(",", ""), errors='coerce').fillna(0).astype('int64')
 
 # Split 'Artist and Title' column into artist and title
 split_cols = df['Artist and Title'].str.split(" - ", n=1, expand=True)
@@ -49,40 +50,19 @@ print(df.groupby("Artist")[["Streams", "Daily"]].mean())
 print(df.columns)
 # Result: There is no 'Popularity' column yet
 
-#Import numpy for random number generation
-import numpy as np
-
-# Set seed for reproducibility
-np.random.seed(42)
-
-# Add new columns: 'Likes' and 'Followers' with random values
-df['Likes'] = np.random.randint(1_000, 100_000, size=len(df))
-df['Followers'] = np.random.randint(10_000, 1_000_000, size=len(df))
-
-# Update 'Streams' and 'Daily' with new random values
-df['Streams'] = np.random.randint(1_000_000, 2_000_000_000, size=len(df))
-df['Daily'] = np.random.randint(10_000, 2_000_000, size=len(df))
-
 # Normalize the data using MinMaxScaler
 from sklearn.preprocessing import MinMaxScaler
 
 scaler = MinMaxScaler()
 
 # Normalize selected columns and store in new columns
-df[['Streams_norm', 'Daily_norm', 'Likes_norm', 'Followers_norm']] = scaler.fit_transform(
-    df[['Streams', 'Daily', 'Likes', 'Followers']]
-)
+df[['Streams_norm', 'Daily_norm']] = scaler.fit_transform(df[['Streams', 'Daily']])
 
 # We are calculating the popularity score.
-# We use Streams, Daily, Likes, and Followers columns for this.
-# Each one has a different weight: Streams 40%, the others 20%.
+# We use the total and daily stream counts for this.
+# Total streams weigh twice as much as daily streams (2/3 and 1/3).
 # This helps us find out which songs are the most popular.
-df['Popularity'] = (
-    df['Streams_norm'] * 0.4 +
-    df['Daily_norm'] * 0.2 +
-    df['Likes_norm'] * 0.2 +
-    df['Followers_norm'] * 0.2
-) * 100
+df['Popularity'] = (df['Streams_norm'] * 2 + df['Daily_norm']) / 3 * 100
 
 # Print first 10 artists and their popularity scores
 print(df[['Artist', 'Popularity']].head(10))

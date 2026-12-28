@@ -14,6 +14,7 @@ plt.xlabel('Total Streams')
 plt.title('Top 10 Most Streamed Songs')
 plt.gca().invert_yaxis()
 plt.tight_layout()
+plt.savefig('figures/most_streamed_song.png')
 plt.show()
 
 # Group total streams by artist
@@ -32,6 +33,7 @@ plt.pie(
 
 plt.title('Top 10 Artists by Total Streams (Pie Chart)')
 plt.tight_layout()
+plt.savefig('figures/top10_artists_by_total_streams.png')
 plt.show()
 
 # Calculate popularity per stream
@@ -47,6 +49,7 @@ plt.xlabel('Popularity per Stream')
 plt.title('Top 10 Songs by Popularity Efficiency')
 plt.gca().invert_yaxis()
 plt.tight_layout()
+plt.savefig('figures/popularity_efficiency.png')
 plt.show()
 
 
@@ -61,14 +64,13 @@ plt.figure(figsize=(10,8))
 sns.heatmap(corr, annot=True, cmap='coolwarm')
 plt.title('Feature Correlation Heatmap')
 plt.tight_layout()
+plt.savefig('figures/feature_correlation_heatmap.png')
 plt.show()
 
 
 
 # Calculate average popularity score per artist
 artist_popularity = df.groupby('Artist')['Popularity'].mean().sort_values(ascending=False).head(10)
-artist_popularity.plot(kind='bar', color='mediumslateblue')
-plt.title('Top 10 Artists by Custom Popularity Score')
 
 # Plot bar chart for top 10 artists by average popularity
 plt.figure(figsize=(10,6))
@@ -80,7 +82,9 @@ for bar in bars.patches:
                   (bar.get_x() + bar.get_width() / 2, bar.get_height()),
                   ha='center', va='bottom')
 
+plt.title('Top 10 Artists by Custom Popularity Score')
 plt.ylabel('Average Popularity Score')
 plt.xticks(rotation=60, ha='right')
 plt.tight_layout()
+plt.savefig('figures/custom_popularity_score.png')
 plt.show()
